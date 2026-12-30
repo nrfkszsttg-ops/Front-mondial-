@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Front de Valdane</title>
+<meta name="claude:search" content="Front de Valdane est un jeu de stratégie militaire en temps réel, en français, pour téléphone. Le joueur trace des lignes au doigt sur une carte topographique fictive pour déplacer ses bataillons, repère l'ennemi avec des drones, tire à l'artillerie, gère ravitaillement, production et recrutement, et doit prendre la capitale adverse. Wargame, RTS, jeu de guerre, simulation d'état-major.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17233a;--mut:#56627a;--pap:#fff;--bg:#e9efe0;--li:#d5dbe4;--bleu:#1553b5;--rouge:#c6282f;--vio:#7a1f8f;--ok:#2c7a3f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:500 16px/1.4 Barlow,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+h1,h2,h3,b,button,nav,.n{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif}
+button{font-weight:600;font-size:16px;color:var(--ink);background:var(--pap);border:1px solid var(--li);border-radius:8px;min-height:44px;padding:0 12px;touch-action:manipulation;cursor:pointer}
+button:active{background:#e6ebf5}button[aria-pressed=true],button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.42}button:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+#jeu{position:fixed;inset:0;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="jeu">
+<style>
+header{background:var(--pap);border-bottom:1px solid var(--li);padding:6px 10px;display:grid;gap:4px;z-index:3}
+.r1{display:flex;align-items:center;gap:8px}.r1 .n{font-size:19px;font-weight:700;line-height:1.1;flex:1}.r1 small{display:block;font:500 13px/1.2 Barlow,sans-serif;color:var(--mut)}
+.v{display:flex}.v button{border-radius:0;margin-left:-1px;width:46px;padding:0}.v button:first-child{border-radius:8px 0 0 8px}.v button:last-child{border-radius:0 8px 8px 0}
+.r2{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;font-size:13px;color:var(--mut)}.r2 b{color:var(--ink);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.r2 b.no{color:var(--rouge)}
+</style>
+<header><div class="r1"><div class="n" id="date"></div><div class="v" id="vit"></div></div><div class="r2" id="res"></div></header>
+<style>
+#zone{flex:1;position:relative;overflow:hidden}
+#carte{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#avis{position:absolute;left:10px;right:58px;top:10px;display:grid;gap:6px;pointer-events:none;justify-items:start}
+#avis div{background:var(--pap);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.3;box-shadow:0 2px 8px #17233a33;color:var(--ink)}#avis .mal{background:var(--rouge);color:#fff}#avis .bon{background:var(--ok);color:#fff}#avis .aide{background:var(--vio);color:#fff;font-weight:600}
+#zoom[hidden]{display:none!important}#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:20px;box-shadow:0 2px 6px #17233a33}#zoom svg{display:block;margin:auto}
+#bas{position:absolute;left:0;right:0;bottom:0;max-height:62%;display:flex;flex-direction:column;background:var(--pap);border-radius:14px 14px 0 0;box-shadow:0 -4px 18px #17233a33}#bas:empty{display:none}
+.tete{flex:none;display:flex;align-items:center;gap:10px;padding:10px 8px 6px 14px}.tete h2{margin:0;font-size:19px;line-height:1.15;flex:1}.tete small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--mut)}.tete button{width:44px;padding:0;border:0;font-size:22px}
+.corps{overflow-y:auto;padding:0 14px 14px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.jg{flex:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:2px 14px 8px;font-size:13px;color:var(--mut)}.jg b{display:block;color:var(--ink);font-size:16px;line-height:1.2}.jg i{display:block;height:5px;border-radius:3px;background:#e4e8ef;margin-top:3px;overflow:hidden}.jg i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--bleu))}
+.act{flex:none;display:flex;gap:8px;overflow-x:auto;padding:4px 14px 12px;scrollbar-width:none}.act button{flex:none}
+.li{display:flex;align-items:center;gap:10px;border-top:1px solid var(--li);padding:8px 0;min-height:52px}.li>div{flex:1;font-size:15px;line-height:1.3}.li small{display:block;font-size:13px;color:var(--mut)}.li button{flex:none}.li canvas{flex:none}
+.li.t{width:100%;text-align:left;border-width:1px 0 0;border-radius:0;font:inherit;background:none}.li b{font-weight:600}.mal{color:var(--rouge)}.bon{color:var(--ok)}
+.corps h3{font-size:16px;margin:14px 0 4px}.corps p{margin:4px 0 10px;font-size:15px;color:var(--mut)}
+.pm{display:flex;align-items:center;gap:0}.pm b{width:34px;text-align:center;font-size:18px}.pm button{width:44px;padding:0;font-size:20px}
+</style>
+<div id="zone"><canvas id="carte"></canvas><div id="avis"></div>
+<div id="zoom"><button data-a="zo" data-v="1.35" aria-label="Zoomer">+</button><button data-a="zo" data-v=".74" aria-label="Dézoomer">−</button><button data-a="front" aria-label="Voir tout le front"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M15 2h5v5M20 15v5h-5M7 20H2v-5"/></svg></button><button data-a="son" id="son" aria-label="Son" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8v6h4l5 4V4L7 8zM16 7q3 4 0 8"/></svg></button></div>
+<div id="bas"></div></div>
+<style>
+nav{display:flex;overflow-x:auto;background:var(--ink);scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom,0)}nav button{flex:1 0 auto;min-width:74px;min-height:56px;padding:4px 10px;border:0;border-radius:0;background:none;color:#c9d3e6;font-size:13px;display:grid;justify-items:center;align-content:center;gap:2px}nav button:active{background:#26365a}nav button[aria-pressed=true]{background:#fff;color:var(--ink)}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+</style>
+<nav id="nav"></nav></div>
+<style>
+#voile{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#17233a00 20%,#17233ae0 56%)}#voile[hidden]{display:none}@media (orientation:landscape) and (max-height:520px){#voile{overflow:auto;justify-content:flex-start;background:#17233ae0}}
+#voile>div{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));color:#fff;max-width:560px;width:100%;margin:0 auto}
+#voile h1{font-size:46px;line-height:.98;margin:0 0 8px;letter-spacing:-.01em}#voile p{margin:0 0 14px;font-size:16px}#voile ol{margin:0 0 16px;padding-left:20px;font-size:15px;display:grid;gap:4px}
+.niv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.niv button{background:#ffffff1f;color:#fff;border-color:#ffffff66}.niv button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.go{width:100%;min-height:54px;font-size:19px;background:#fff;color:var(--ink);margin-bottom:8px}.go.s{background:none;color:#fff;border-color:#ffffff66;font-size:16px;min-height:46px}
+</style>
+<div id="voile"><div id="menu"><h1>Front de Valdane</h1><p>Chargement de la carte…</p></div></div>
+<script src="moteur.js"></script>
+<script src="app.js"></script>
+</body></html>
