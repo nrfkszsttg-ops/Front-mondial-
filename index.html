@@ -143,7 +143,7 @@ button:disabled{opacity:.58}
 @media (orientation:portrait) and (max-width:380px){#mini{display:none}}
 #jeu::before,#jeu::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height .5s;pointer-events:none}#jeu::before{top:0}#jeu::after{bottom:0}#jeu.cine::before,#jeu.cine::after{height:11vh}
 #tete,#zoom,#pup,#cop,#avis,#bas{transition:opacity .4s}.cine #tete,.cine #zoom,.cine #pup,.cine #cop,.cine #avis,.cine #bas{opacity:0;pointer-events:none}
-.drM{flex:none;width:54px;font-style:normal;font-size:34px;text-align:center;line-height:1}.lien_{display:grid;place-items:center;min-height:48px;border:1px solid #4a5d72;border-radius:10px;background:#26323f;color:#fff;font-size:17px;font-weight:700;text-decoration:none}.gh_ input{margin-bottom:8px}.corps p.mal{color:#ff8a7e;font-weight:600}</style></head><body><div id="jeu">
+.drM{flex:none;width:54px;font-style:normal;font-size:34px;text-align:center;line-height:1}.lien_{display:grid;place-items:center;min-height:48px;border:1px solid #4a5d72;border-radius:10px;background:#26323f;color:#fff;font-size:17px;font-weight:700;text-decoration:none}.gh_ input{margin-bottom:8px}.corps p.mal{color:#ff8a7e;font-weight:600}.op{border:1px solid #33475a;border-left:4px solid #f0b440;border-radius:8px;background:#141c25;padding:10px 12px;margin:0 0 10px}.op h4{margin:0;font-size:18px;font-weight:700;color:#fff}.op>small{display:block;color:var(--mut);font-size:14px;margin:2px 0 8px}.op>small.mal{color:#ff8a7e}.op p{display:grid;grid-template-columns:118px 1fr;gap:8px;margin:0;padding:6px 0;border-top:1px solid #22303d;font-size:14.5px;line-height:1.35}.op p b{color:#d9b366;font-weight:600}.op p.mal b{color:#ff8a7e}.op .go{width:100%;margin:10px 0 0}.op .go small{display:block;font-size:13px;opacity:.85}.opB{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.opB button{flex:1 1 auto;min-height:46px;margin:0;padding:0 10px;font-size:15px}.opE{display:flex;gap:4px;margin:8px 0}.opE span{flex:1;font-size:12.5px;line-height:1.2;color:var(--mut);border-top:4px solid #2b3947;padding-top:5px}.opE .ok{border-color:#3f9a63}.opE .on{border-color:#f0b440;color:#fff;font-weight:600}</style></head><body><div id="jeu">
 <div id="zone"><canvas id="gl" hidden></canvas><canvas id="carte"></canvas></div>
 <header id="tete"><div class="n" id="date"></div><div id="res"></div><div id="vit"></div></header>
 <div id="titre" hidden></div><div id="miss"></div><div id="avis"></div>
@@ -154,33 +154,34 @@ button:disabled{opacity:.58}
 </div>
 <div id="rad" hidden></div>
 <div id="dial" hidden></div>
-<script src="donnees.js?v=99beb589e8"></script>
-<script src="situation.js?v=99beb589e8"></script>
-<script src="arsenal.js?v=99beb589e8"></script>
-<script src="bases.js?v=99beb589e8"></script>
-<script src="sprites.js?v=99beb589e8"></script>
-<script src="missiles.js?v=99beb589e8"></script>
-<script src="photos.js?v=99beb589e8"></script>
-<script src="ordre.js?v=99beb589e8"></script>
-<script src="marines.js?v=99beb589e8"></script>
-<script src="marines2.js?v=99beb589e8"></script>
-<script src="armees2.js?v=99beb589e8"></script>
-<script src="memoire.js?v=99beb589e8"></script>
-<script src="nuage.js?v=99beb589e8"></script>
-<script src="monde.js?v=99beb589e8"></script>
-<script src="economie.js?v=99beb589e8"></script>
-<script src="transport.js?v=99beb589e8"></script>
-<script src="ravito.js?v=99beb589e8"></script>
-<script src="commerce.js?v=99beb589e8"></script>
-<script src="services.js?v=99beb589e8"></script>
-<script src="defense.js?v=99beb589e8"></script>
-<script src="forces.js?v=99beb589e8"></script>
-<script src="ia.js?v=99beb589e8"></script>
-<script src="strategie.js?v=99beb589e8"></script>
-<script src="flottes.js?v=99beb589e8"></script>
-<script src="campagne.js?v=99beb589e8"></script>
-<script src="copilote.js?v=99beb589e8"></script>
-<script src="cerveau.js?v=99beb589e8"></script>
-<script src="radio.js?v=99beb589e8"></script>
-<script src="monde-app.js?v=99beb589e8"></script>
+<script src="donnees.js?v=79d4ac37fb"></script>
+<script src="situation.js?v=79d4ac37fb"></script>
+<script src="arsenal.js?v=79d4ac37fb"></script>
+<script src="bases.js?v=79d4ac37fb"></script>
+<script src="sprites.js?v=79d4ac37fb"></script>
+<script src="missiles.js?v=79d4ac37fb"></script>
+<script src="photos.js?v=79d4ac37fb"></script>
+<script src="ordre.js?v=79d4ac37fb"></script>
+<script src="marines.js?v=79d4ac37fb"></script>
+<script src="marines2.js?v=79d4ac37fb"></script>
+<script src="armees2.js?v=79d4ac37fb"></script>
+<script src="memoire.js?v=79d4ac37fb"></script>
+<script src="nuage.js?v=79d4ac37fb"></script>
+<script src="monde.js?v=79d4ac37fb"></script>
+<script src="economie.js?v=79d4ac37fb"></script>
+<script src="transport.js?v=79d4ac37fb"></script>
+<script src="ravito.js?v=79d4ac37fb"></script>
+<script src="commerce.js?v=79d4ac37fb"></script>
+<script src="services.js?v=79d4ac37fb"></script>
+<script src="defense.js?v=79d4ac37fb"></script>
+<script src="forces.js?v=79d4ac37fb"></script>
+<script src="operation.js?v=79d4ac37fb"></script>
+<script src="ia.js?v=79d4ac37fb"></script>
+<script src="strategie.js?v=79d4ac37fb"></script>
+<script src="flottes.js?v=79d4ac37fb"></script>
+<script src="campagne.js?v=79d4ac37fb"></script>
+<script src="copilote.js?v=79d4ac37fb"></script>
+<script src="cerveau.js?v=79d4ac37fb"></script>
+<script src="radio.js?v=79d4ac37fb"></script>
+<script src="monde-app.js?v=79d4ac37fb"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
