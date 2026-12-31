@@ -34,7 +34,7 @@ button svg,#res svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejo
 /* pupitre : mini-carte et ordres */
 #pup{position:absolute;z-index:4;left:calc(6px + var(--sl));right:calc(6px + var(--sr));bottom:calc(6px + var(--sb));display:flex;gap:6px;padding:6px;max-width:520px}
 #mini{flex:none;width:108px;height:60px;border-radius:4px;border:1px solid #080a0d;box-shadow:0 0 0 1px #384453;touch-action:none}
-nav{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}nav button{position:relative;padding:0;min-height:60px;font-size:12.5px;display:grid;justify-items:center;align-content:center;gap:2px}nav svg{width:25px;height:25px}nav i{position:absolute;top:-4px;right:-2px;min-width:19px;height:19px;border-radius:10px;background:var(--rouge);color:#fff;font:700 13px/19px Barlow,sans-serif;text-align:center}nav i[hidden]{display:none}
+nav{flex:1;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}nav button{position:relative;padding:0;min-height:60px;font-size:12.5px;display:grid;justify-items:center;align-content:center;gap:2px}nav svg{width:25px;height:25px}nav i{position:absolute;top:-4px;right:-2px;min-width:19px;height:19px;border-radius:10px;background:var(--rouge);color:#fff;font:700 13px/19px Barlow,sans-serif;text-align:center}nav i[hidden]{display:none}
 /* console d'ordres */
 #bas{position:absolute;z-index:3;left:calc(6px + var(--sl));right:calc(6px + var(--sr));bottom:calc(86px + var(--sb));max-height:min(50%,calc(100% - 340px));transition:max-height .2s;display:flex;flex-direction:column;overflow:hidden}#bas:empty{display:none}#bas.grand{max-height:calc(100% - 210px)}
 .tete{flex:none;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 12px;background:linear-gradient(#25313f,#1c252f);border-bottom:1px solid #0a0d10}.tete h2{margin:0;font-size:19px;line-height:1.15;flex:1}.tete small{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--mut)}.tete>button{width:44px;padding:0;font-size:22px}
@@ -138,6 +138,8 @@ button:disabled{opacity:.58}
 @media (orientation:portrait){#res .rs:not(:has(.no)){display:none}#res{padding-bottom:4px}#jeu:not(:has(#res .rs .no)) #avis,#jeu:not(:has(#res .rs .no)) #zoom{top:calc(112px + var(--st))}}
 #res>div{cursor:pointer}
 #titre{position:absolute;inset:0;z-index:7;display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:20px;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(#0009,#0000 60%)}#titre[hidden]{display:none}.cine #titre{opacity:1}#titre i{font-style:normal;font-size:46px}#titre h1{margin:0;font-size:clamp(44px,13vw,88px);line-height:.95;text-transform:uppercase;text-shadow:0 4px 22px #000}#titre p{margin:4px 0 0;font-size:18px;text-shadow:0 1px 6px #000}
+@media (orientation:portrait){#mini{width:88px!important;height:45px!important}nav button{font-size:11.5px!important;letter-spacing:-.1px}nav svg{width:24px;height:24px}}
+@media (orientation:portrait) and (max-width:380px){#mini{width:60px!important;height:38px!important}}
 #jeu::before,#jeu::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height .5s;pointer-events:none}#jeu::before{top:0}#jeu::after{bottom:0}#jeu.cine::before,#jeu.cine::after{height:11vh}
 #tete,#zoom,#pup,#cop,#avis,#bas{transition:opacity .4s}.cine #tete,.cine #zoom,.cine #pup,.cine #cop,.cine #avis,.cine #bas{opacity:0;pointer-events:none}
 .drM{flex:none;width:54px;font-style:normal;font-size:34px;text-align:center;line-height:1}.lien_{display:grid;place-items:center;min-height:48px;border:1px solid #4a5d72;border-radius:10px;background:#26323f;color:#fff;font-size:17px;font-weight:700;text-decoration:none}.gh_ input{margin-bottom:8px}.corps p.mal{color:#ff8a7e;font-weight:600}</style></head><body><div id="jeu">
@@ -151,29 +153,29 @@ button:disabled{opacity:.58}
 </div>
 <div id="rad" hidden></div>
 <div id="dial" hidden></div>
-<script src="donnees.js?v=789c7a7ac8"></script>
-<script src="situation.js?v=789c7a7ac8"></script>
-<script src="arsenal.js?v=789c7a7ac8"></script>
-<script src="bases.js?v=789c7a7ac8"></script>
-<script src="sprites.js?v=789c7a7ac8"></script>
-<script src="missiles.js?v=789c7a7ac8"></script>
-<script src="photos.js?v=789c7a7ac8"></script>
-<script src="ordre.js?v=789c7a7ac8"></script>
-<script src="marines.js?v=789c7a7ac8"></script>
-<script src="memoire.js?v=789c7a7ac8"></script>
-<script src="nuage.js?v=789c7a7ac8"></script>
-<script src="monde.js?v=789c7a7ac8"></script>
-<script src="economie.js?v=789c7a7ac8"></script>
-<script src="transport.js?v=789c7a7ac8"></script>
-<script src="ravito.js?v=789c7a7ac8"></script>
-<script src="commerce.js?v=789c7a7ac8"></script>
-<script src="services.js?v=789c7a7ac8"></script>
-<script src="ia.js?v=789c7a7ac8"></script>
-<script src="strategie.js?v=789c7a7ac8"></script>
-<script src="flottes.js?v=789c7a7ac8"></script>
-<script src="campagne.js?v=789c7a7ac8"></script>
-<script src="copilote.js?v=789c7a7ac8"></script>
-<script src="cerveau.js?v=789c7a7ac8"></script>
-<script src="radio.js?v=789c7a7ac8"></script>
-<script src="monde-app.js?v=789c7a7ac8"></script>
+<script src="donnees.js?v=2b2df44200"></script>
+<script src="situation.js?v=2b2df44200"></script>
+<script src="arsenal.js?v=2b2df44200"></script>
+<script src="bases.js?v=2b2df44200"></script>
+<script src="sprites.js?v=2b2df44200"></script>
+<script src="missiles.js?v=2b2df44200"></script>
+<script src="photos.js?v=2b2df44200"></script>
+<script src="ordre.js?v=2b2df44200"></script>
+<script src="marines.js?v=2b2df44200"></script>
+<script src="memoire.js?v=2b2df44200"></script>
+<script src="nuage.js?v=2b2df44200"></script>
+<script src="monde.js?v=2b2df44200"></script>
+<script src="economie.js?v=2b2df44200"></script>
+<script src="transport.js?v=2b2df44200"></script>
+<script src="ravito.js?v=2b2df44200"></script>
+<script src="commerce.js?v=2b2df44200"></script>
+<script src="services.js?v=2b2df44200"></script>
+<script src="ia.js?v=2b2df44200"></script>
+<script src="strategie.js?v=2b2df44200"></script>
+<script src="flottes.js?v=2b2df44200"></script>
+<script src="campagne.js?v=2b2df44200"></script>
+<script src="copilote.js?v=2b2df44200"></script>
+<script src="cerveau.js?v=2b2df44200"></script>
+<script src="radio.js?v=2b2df44200"></script>
+<script src="monde-app.js?v=2b2df44200"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
