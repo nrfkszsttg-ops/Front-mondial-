@@ -139,7 +139,7 @@ button:disabled{opacity:.58}
 #titre{position:absolute;inset:0;z-index:7;display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:20px;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(#0009,#0000 60%)}#titre[hidden]{display:none}.cine #titre{opacity:1}#titre i{font-style:normal;font-size:46px}#titre h1{margin:0;font-size:clamp(44px,13vw,88px);line-height:.95;text-transform:uppercase;text-shadow:0 4px 22px #000}#titre p{margin:4px 0 0;font-size:18px;text-shadow:0 1px 6px #000}
 #jeu::before,#jeu::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:6;transition:height .5s;pointer-events:none}#jeu::before{top:0}#jeu::after{bottom:0}#jeu.cine::before,#jeu.cine::after{height:11vh}
 #tete,#zoom,#pup,#cop,#avis,#bas{transition:opacity .4s}.cine #tete,.cine #zoom,.cine #pup,.cine #cop,.cine #avis,.cine #bas{opacity:0;pointer-events:none}
-</style></head><body><div id="jeu">
+.drM{flex:none;width:54px;font-style:normal;font-size:34px;text-align:center;line-height:1}</style></head><body><div id="jeu">
 <div id="zone"><canvas id="gl" hidden></canvas><canvas id="carte"></canvas></div>
 <header id="tete"><div class="n" id="date"></div><div id="res"></div><div id="vit"></div></header>
 <div id="titre" hidden></div><div id="miss"></div><div id="avis"></div>
@@ -159,6 +159,7 @@ button:disabled{opacity:.58}
 <script src="photos.js"></script>
 <script src="ordre.js"></script>
 <script src="marines.js"></script>
+<script src="memoire.js"></script>
 <script src="monde.js"></script>
 <script src="economie.js"></script>
 <script src="transport.js"></script>
