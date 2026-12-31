@@ -86,3 +86,10 @@ Jeu de fiction. Les effectifs viennent de sources publiques ; les positions en m
 | Classe Floréal | Ministry of Defence | OGL v1.0 | RAF Wave Knight replenishing French frigate Germinal.jpg |
 | Patrouilleur outre-mer | Gregory Johnson | Domaine public | The French Navy patrol ship Auguste Bénébig (P779) during exercise Kakadu 2024.jpg |
 | Jacques Chevallier | Rama | CC BY-SA 3.0 fr | Jacques Chevallier A725-IMG 1202.JPG |
+
+## Version finale (31 décembre 2026)
+
+- Plans d’opération préparés et conduits par le copilote
+- Mobilisation et coalitions réalistes
+- Parties à plusieurs avec un code (4 joueurs)
+- Ports d’attache, répartition de la flotte, filtres et départs programmés
