@@ -152,52 +152,56 @@ nav{grid-template-columns:repeat(7,auto)!important}
 .nv_{display:flex;gap:4px;margin:6px 0 0}.nv_ i{flex:1;height:6px;border-radius:3px;background:#2a3541}.nv_ i.on{background:var(--ok)}.nv_ i.tv{background:repeating-linear-gradient(90deg,#f0b440 0 6px,#6b5426 6px 10px)}
 button[data-a=ptT]>svg{width:20px;height:20px;vertical-align:-4px;margin-right:8px}
 .pop3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.pop3 div{background:#0f161e;border:1px solid #2a3541;border-radius:8px;padding:8px;text-align:center}.pop3 b{display:block;font-size:20px}.pop3 small{color:var(--mut);font-size:13px}
+#alB{position:relative}#alB i{position:absolute;top:-5px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rouge);color:#fff;font:700 13px/20px Barlow,sans-serif;text-align:center;font-style:normal}#alB.gr{border-color:var(--rouge)}
+.li.al3{border-left:4px solid var(--rouge);padding-left:10px}.li.al2{border-left:4px solid #f0b440;padding-left:10px}
+#jeu.gtx #bas .corps{zoom:1.12}
 </style></head><body><div id="jeu">
 <div id="zone"><canvas id="gl" hidden></canvas><canvas id="carte"></canvas></div>
 <header id="tete"><div class="n" id="date"></div><div id="res"></div><div id="vit"></div></header>
 <div id="titre" hidden></div><div id="miss"></div><div id="avis"></div>
-<div id="zoom"><button data-a="nucl" id="nuk" aria-label="Frappe nucléaire" hidden><svg viewBox="0 0 22 22"><path d="M11 9.5a1.5 1.5 0 1 0 .1 0M11 2a9 9 0 0 1 7.8 4.500L14 9.300M3.200 6.500A9 9 0 0 1 11 2M8 9.300L3.200 6.500M6.500 18.800A9 9 0 0 1 2 11h5.500M9.500 14L6.500 18.800M15.500 18.800A9 9 0 0 0 20 11h-5.500M12.500 14l3 4.800"/></svg></button><button data-a="pousse" aria-label="Déplacer le front"><svg viewBox="0 0 22 22"><path d="M2 17q4-3 9 0t9 0M11 13V3M7 7l4-4 4 4"/></svg></button><button data-a="lasso" aria-label="Entourer des troupes"><svg viewBox="0 0 22 22"><path d="M11 3q8 0 8 6t-8 6-8-6 8-6M7 14q-1 5 4 5"/></svg></button><button data-a="plusO" id="plusO" aria-label="Autres outils" aria-expanded="false"><svg viewBox="0 0 22 22"><path d="M4 11h.1M11 11h.1M18 11h.1" stroke-width="3.6" stroke-linecap="round"/></svg></button><button data-a="suiv" aria-label="Unité suivante à commander"><svg viewBox="0 0 22 22"><path d="M4 4l8 7-8 7zM16 4v14"/></svg></button><button data-a="vue" id="vue3" hidden aria-label="Changer de vue">3D</button><button data-a="front" aria-label="Voir tout le front"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M15 2h5v5M20 15v5h-5M7 20H2v-5"/></svg></button><button data-a="son" id="son" aria-label="Son" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8v6h4l5 4V4L7 8zM16 7q3 4 0 8"/></svg></button></div>
+<div id="zoom"><button data-a="alO" id="alB" aria-label="Alertes" hidden><svg viewBox="0 0 22 22"><path d="M11 3q5 0 5 6v4l2 3H4l2-3V9q0-6 5-6M9 18.500q2 2 4 0"/></svg><i></i></button><button data-a="nucl" id="nuk" aria-label="Frappe nucléaire" hidden><svg viewBox="0 0 22 22"><path d="M11 9.5a1.5 1.5 0 1 0 .1 0M11 2a9 9 0 0 1 7.8 4.500L14 9.300M3.200 6.500A9 9 0 0 1 11 2M8 9.300L3.200 6.500M6.500 18.800A9 9 0 0 1 2 11h5.500M9.500 14L6.500 18.800M15.500 18.800A9 9 0 0 0 20 11h-5.500M12.500 14l3 4.800"/></svg></button><button data-a="pousse" aria-label="Déplacer le front"><svg viewBox="0 0 22 22"><path d="M2 17q4-3 9 0t9 0M11 13V3M7 7l4-4 4 4"/></svg></button><button data-a="lasso" aria-label="Entourer des troupes"><svg viewBox="0 0 22 22"><path d="M11 3q8 0 8 6t-8 6-8-6 8-6M7 14q-1 5 4 5"/></svg></button><button data-a="plusO" id="plusO" aria-label="Autres outils" aria-expanded="false"><svg viewBox="0 0 22 22"><path d="M4 11h.1M11 11h.1M18 11h.1" stroke-width="3.6" stroke-linecap="round"/></svg></button><button data-a="suiv" aria-label="Unité suivante à commander"><svg viewBox="0 0 22 22"><path d="M4 4l8 7-8 7zM16 4v14"/></svg></button><button data-a="vue" id="vue3" hidden aria-label="Changer de vue">3D</button><button data-a="front" aria-label="Voir tout le front"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M15 2h5v5M20 15v5h-5M7 20H2v-5"/></svg></button><button data-a="son" id="son" aria-label="Son" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8v6h4l5 4V4L7 8zM16 7q3 4 0 8"/></svg></button></div>
 <div id="cop"></div>
 <div id="bas"></div>
 <div id="pup"><canvas id="mini" width="360" height="184" aria-label="Carte du monde"></canvas><nav id="nav"></nav></div>
 </div>
 <div id="rad" hidden></div>
 <div id="dial" hidden></div>
-<script src="donnees.js?v=a5a0d62d8e"></script>
-<script src="situation.js?v=a5a0d62d8e"></script>
-<script src="arsenal.js?v=a5a0d62d8e"></script>
-<script src="bases.js?v=a5a0d62d8e"></script>
-<script src="sprites.js?v=a5a0d62d8e"></script>
-<script src="missiles.js?v=a5a0d62d8e"></script>
-<script src="photos.js?v=a5a0d62d8e"></script>
-<script src="ordre.js?v=a5a0d62d8e"></script>
-<script src="marines.js?v=a5a0d62d8e"></script>
-<script src="marines2.js?v=a5a0d62d8e"></script>
-<script src="armees2.js?v=a5a0d62d8e"></script>
-<script src="memoire.js?v=a5a0d62d8e"></script>
-<script src="nuage.js?v=a5a0d62d8e"></script>
-<script src="monde.js?v=a5a0d62d8e"></script>
-<script src="economie.js?v=a5a0d62d8e"></script>
-<script src="transport.js?v=a5a0d62d8e"></script>
-<script src="ravito.js?v=a5a0d62d8e"></script>
-<script src="commerce.js?v=a5a0d62d8e"></script>
-<script src="services.js?v=a5a0d62d8e"></script>
-<script src="defense.js?v=a5a0d62d8e"></script>
-<script src="forces.js?v=a5a0d62d8e"></script>
-<script src="operation.js?v=a5a0d62d8e"></script>
-<script src="mobilise.js?v=a5a0d62d8e"></script>
-<script src="ports.js?v=a5a0d62d8e"></script>
-<script src="patrouilles.js?v=a5a0d62d8e"></script>
-<script src="ia.js?v=a5a0d62d8e"></script>
-<script src="strategie.js?v=a5a0d62d8e"></script>
-<script src="flottes.js?v=a5a0d62d8e"></script>
-<script src="campagne.js?v=a5a0d62d8e"></script>
-<script src="effectifs.js?v=a5a0d62d8e"></script>
-<script src="societe.js?v=a5a0d62d8e"></script>
-<script src="gestion.js?v=a5a0d62d8e"></script>
-<script src="copilote.js?v=a5a0d62d8e"></script>
-<script src="cerveau.js?v=a5a0d62d8e"></script>
-<script src="radio.js?v=a5a0d62d8e"></script>
-<script src="multi.js?v=a5a0d62d8e"></script>
-<script src="monde-app.js?v=a5a0d62d8e"></script>
+<script src="donnees.js?v=5b004d40e5"></script>
+<script src="situation.js?v=5b004d40e5"></script>
+<script src="arsenal.js?v=5b004d40e5"></script>
+<script src="bases.js?v=5b004d40e5"></script>
+<script src="sprites.js?v=5b004d40e5"></script>
+<script src="missiles.js?v=5b004d40e5"></script>
+<script src="photos.js?v=5b004d40e5"></script>
+<script src="ordre.js?v=5b004d40e5"></script>
+<script src="marines.js?v=5b004d40e5"></script>
+<script src="marines2.js?v=5b004d40e5"></script>
+<script src="armees2.js?v=5b004d40e5"></script>
+<script src="memoire.js?v=5b004d40e5"></script>
+<script src="nuage.js?v=5b004d40e5"></script>
+<script src="monde.js?v=5b004d40e5"></script>
+<script src="economie.js?v=5b004d40e5"></script>
+<script src="transport.js?v=5b004d40e5"></script>
+<script src="ravito.js?v=5b004d40e5"></script>
+<script src="commerce.js?v=5b004d40e5"></script>
+<script src="services.js?v=5b004d40e5"></script>
+<script src="defense.js?v=5b004d40e5"></script>
+<script src="forces.js?v=5b004d40e5"></script>
+<script src="operation.js?v=5b004d40e5"></script>
+<script src="mobilise.js?v=5b004d40e5"></script>
+<script src="ports.js?v=5b004d40e5"></script>
+<script src="patrouilles.js?v=5b004d40e5"></script>
+<script src="ia.js?v=5b004d40e5"></script>
+<script src="strategie.js?v=5b004d40e5"></script>
+<script src="flottes.js?v=5b004d40e5"></script>
+<script src="campagne.js?v=5b004d40e5"></script>
+<script src="realisme.js?v=5b004d40e5"></script>
+<script src="effectifs.js?v=5b004d40e5"></script>
+<script src="societe.js?v=5b004d40e5"></script>
+<script src="gestion.js?v=5b004d40e5"></script>
+<script src="copilote.js?v=5b004d40e5"></script>
+<script src="cerveau.js?v=5b004d40e5"></script>
+<script src="radio.js?v=5b004d40e5"></script>
+<script src="multi.js?v=5b004d40e5"></script>
+<script src="monde-app.js?v=5b004d40e5"></script>
 <script>if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
