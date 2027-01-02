@@ -125,7 +125,7 @@ const ecran = {
     const m = et.i != null ? W.pile(G, G.me)[et.i] : null;
     et.q = Math.min(et.q || 4, m?.n || 1);
     montre("2. Avec quel missile ?", `<p style="margin:0 0 10px">Cible : <b>${E(c.nom)}</b>, à ${km(d)} km.${c.site ? ` ${TY[c.site.t][2]}.` : ""}</p>` +
-      (L.length ? L.map(x => `<button class="l" data-s="mis" data-v="${x.i}" aria-pressed="${x.i === et.i}" ${x.m.km < d ? 'disabled style="opacity:.4"' : ""}><img alt="" src="${root.Armes2.image(x.m.nom, x.m.fam)}"><span>${E(x.m.nom)}${x === conseil ? " · conseillé" : ""}<small>${root.Armes2.TYPE[x.q.c]} · ${x.q.v}</small><small>Portée ${km(x.m.km)} km · ${x.m.n} en stock${x.m.km < d ? " · trop loin" : ""}</small></span></button>`).join("") : "<p>Tu n’as plus de missiles. Achète-en dans « Construire ».</p>") +
+      (L.length ? L.map(x => `<button class="l" data-s="mis" data-v="${x.i}" aria-pressed="${x.i === et.i}" ${x.m.km < d ? 'disabled style="opacity:.4"' : ""}><img alt="" ${root.Vignettes?.de(x.m.nom) ? 'style="object-fit:cover;border-radius:6px"' : ""} src="${root.Vignettes?.de(x.m.nom) || root.Armes2.image(x.m.nom, x.m.fam)}"><span>${E(x.m.nom)}${x === conseil ? " · conseillé" : ""}<small>${root.Armes2.TYPE[x.q.c]} · ${x.q.v}</small><small>Portée ${km(x.m.km)} km · ${x.m.n} en stock${x.m.km < d ? " · trop loin" : ""}</small></span></button>`).join("") : "<p>Tu n’as plus de missiles. Achète-en dans « Construire ».</p>") +
       (m ? `<div class="o">${[1, 2, 4, 8].map(q => `<button data-s="qte" data-v="${q}" aria-pressed="${et.q === q}" ${q > m.n ? "disabled" : ""}>${q}</button>`).join("")}</div>` : "") +
       `<button class="go" data-s="feu" ${m ? "" : "disabled"}>${m ? `TIRER ${et.q} × ${E(m.nom)}` : "Aucun missile à portée"}</button>`, "att");
   },
