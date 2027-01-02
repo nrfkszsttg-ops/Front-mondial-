@@ -1,4 +1,4 @@
-/* Cibles militaires réelles, écran « Attaquer » en trois étapes et aide « Que faire ? ».
+/* Cibles militaires réelles, choix du missile en touchant une cible.
    Lieux connus du public, positions approximatives. Effets simplifiés pour le jeu. */
 (root => {
 const M = () => root.Monde, J = () => root.__jeu;
@@ -83,11 +83,6 @@ css.textContent = `
 #simple [aria-pressed=true]{background:#f0c35a;color:#101820;border-color:#f0c35a}
 #simple .go{width:100%;background:#d9261c;border-color:#d9261c;font-weight:800;font-size:19px;min-height:56px}
 #simple .go:disabled{opacity:.4}
-#actions{position:absolute;z-index:4;right:calc(8px + var(--sr,0px));bottom:calc(84px + var(--sb,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-#actions button{font-family:inherit;font-weight:800;font-size:15px;color:#fff;border:2px solid #fff;border-radius:28px;min-height:52px;padding:0 18px;box-shadow:0 3px 10px #0006;cursor:pointer}
-#actions [data-s=att]{background:#d9261c}
-#actions [data-s=aide]{background:#1b63e0;font-size:14px;min-height:42px}
-#ordre,.ordreIA,#jeu [data-a=cop_saisie]{}
 `;
 document.head.appendChild(css);
 const E = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -175,19 +170,18 @@ const clic = ev => {
   if (s === "onglet") { ferme(), document.querySelector(`#nav [data-v="${v}"]`)?.click(); }
 };
 
-/* Les deux gros boutons, visibles quand aucune fiche n'est ouverte. */
-const boutons = () => {
-  const jeu = document.getElementById("jeu"), nav = document.getElementById("pup");
-  if (!jeu || !nav) return;
-  const a = document.createElement("div");
-  a.id = "actions", a.hidden = true, a.innerHTML = `<button data-s="att">🎯 Attaquer</button><button data-s="aide">Que faire ?</button>`;
-  nav.parentNode.appendChild(a);
-  a.addEventListener("click", e => { const b = e.target.closest("[data-s]"); b && ecran[b.dataset.s](); });
-  setInterval(() => {
-    const bas = document.getElementById("bas"), j = J();
-    a.hidden = !j?.G || !nav.offsetHeight || !!(bas && bas.offsetHeight) || !!(el && !el.hidden) || !!document.getElementById("dial")?.offsetHeight;
-  }, 400);
-};
-document.readyState === "loading" ? addEventListener("DOMContentLoaded", boutons) : boutons();
+/* Toucher un losange rouge sur la carte ouvre directement le choix du missile. */
+let appui = null;
+addEventListener("pointerdown", e => { appui = e.target.id === "carte" && e.isPrimary ? [e.clientX, e.clientY] : null; }, true);
+addEventListener("pointerup", e => {
+  const d = appui, j = J();
+  appui = null;
+  if (!d || !j?.G || j.cam.z < 4 || j.sel?.size || Math.hypot(e.clientX - d[0], e.clientY - d[1]) > 8) return;
+  const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, G = j.G;
+  for (const o of M().ennemis(G.me)) {
+    const s = sites(o).find(s => Math.hypot(j.px(s.x, s.y) - x, j.py(s.y, s.x) - y) < 18);
+    if (s) return et.o = o, et.cat = "mil", et.c = { site: s, nom: s.n }, void setTimeout(ecran.arme, 60);
+  }
+}, true);
 root.Cibles = { sites, frapperSite, carte, degat, ecran };
 })(window);
