@@ -303,20 +303,6 @@ const monter = () => {
     cx.setTransform(r, 0, 0, r, 0, 0), cx.clearRect(0, 0, w, h);
     if (!enJeu || debut) return;
     const { px, py, cam } = j, z = cam.z, vu = (X, Y) => X > -60 && Y > -60 && X < w + 60 && Y < h + 60;
-    /* quartiers des villes disputées */
-    if (z > 28) for (const v of W.VIL) {
-      const pris = G.vc[v.i] || 0, ruine = G.vd[v.i] || 0;
-      if (!pris && ruine < .05) continue;
-      const X = px(v.x, v.y), Y = py(v.y, v.x);
-      if (!vu(X, Y)) continue;
-      const s = Math.max(4, z * .16), moi = G.vo[v.i] === G.me || W.camp(G.vo[v.i], G.me);
-      for (let i = -4; i <= 4; i++) for (let k = -4; k <= 4; k++) {
-        if (i * i + k * k > 18) continue;
-        const hz = W.hash(v.i * 31 + i, k + 50), tombe = (i + 4) / 9 * .7 + hz * .3 < pris;
-        cx.fillStyle = hz < ruine ? "rgba(35,30,28,.8)" : (moi !== tombe) ? "rgba(60,140,255,.45)" : "rgba(235,70,55,.5)";
-        cx.fillRect(X + i * s - s / 2 + 1, Y + k * s * .8 - s / 2 + 1, s - 2, s * .8 - 2);
-      }
-    }
     /* ouvrages */
     const lignes = (G.aj && G.aj.lignes || []).slice();
     trait && DEF[outil] && lignes.push({ k: outil, p: trait, av: 1 });
