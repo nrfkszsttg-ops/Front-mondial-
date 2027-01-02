@@ -169,5 +169,38 @@ css.textContent = `
 #vue3{display:none!important}`;
 document.head.appendChild(css);
 
-root.Plan = { fond, routes, frontieres, quartiers, change, etiquettes, TXT };
+/* Missile à plat : trajectoire en arc, partie parcourue en trait plein, silhouette 2D. */
+const arc = (X0, Y0, X1, Y1, ecart) => {
+  const L = Math.hypot(X1 - X0, Y1 - Y0) || 1, h = Math.min(L * .32, 170) + 14;
+  const Cx = (X0 + X1) / 2 + ecart, Cy = (Y0 + Y1) / 2 - h;
+  return t => [(1 - t) * (1 - t) * X0 + 2 * (1 - t) * t * Cx + t * t * X1, (1 - t) * (1 - t) * Y0 + 2 * (1 - t) * t * Cy + t * t * Y1];
+};
+const trace = (cx, P, a, b) => { cx.beginPath(); const n = 40; for (let i = 0; i <= n; i++) { const [x, y] = P(a + (b - a) * i / n); i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); };
+const missile = (cx, { P, a, camp, fam, fade, mort }) => {
+  const col = camp > 0 ? "#1b63e0" : camp < 0 ? "#d9261c" : "#6b7280";
+  cx.save(), cx.lineCap = "round", cx.lineJoin = "round", cx.globalAlpha = fade;
+  /* trajet prévu */
+  cx.setLineDash([5, 6]), cx.lineWidth = 1.6, cx.strokeStyle = col, cx.globalAlpha = fade * .55, trace(cx, P, a, 1);
+  cx.setLineDash([]), cx.globalAlpha = fade;
+  cx.lineWidth = 5, cx.strokeStyle = "#ffffffd0", trace(cx, P, 0, a);
+  cx.lineWidth = 2.4, cx.strokeStyle = col, trace(cx, P, 0, a);
+  const [x0, y0] = P(0), [x1, y1] = P(1);
+  cx.fillStyle = col, cx.strokeStyle = "#fff", cx.lineWidth = 2, cx.beginPath(), cx.arc(x0, y0, 4, 0, 7), cx.fill(), cx.stroke();
+  /* cible */
+  cx.strokeStyle = col, cx.lineWidth = 2, cx.beginPath(), cx.arc(x1, y1, 9, 0, 7), cx.moveTo(x1 - 14, y1), cx.lineTo(x1 - 5, y1), cx.moveTo(x1 + 5, y1), cx.lineTo(x1 + 14, y1), cx.moveTo(x1, y1 - 14), cx.lineTo(x1, y1 - 5), cx.moveTo(x1, y1 + 5), cx.lineTo(x1, y1 + 14), cx.stroke();
+  if (!mort) {
+    const [x, y] = P(a), [xa, ya] = P(Math.max(0, a - .01)), [xb, yb] = P(Math.min(1, a + .01));
+    cx.translate(x, y), cx.rotate(Math.atan2(yb - ya, xb - xa));
+    const e = fam === "i" || fam === "s" ? 1.35 : 1;
+    cx.scale(e, e);
+    cx.beginPath();
+    if (fam === "d") cx.moveTo(10, 0), cx.lineTo(-8, -9), cx.lineTo(-4, 0), cx.lineTo(-8, 9);
+    else cx.moveTo(14, 0), cx.lineTo(7, -3.5), cx.lineTo(-6, -3.5), cx.lineTo(-11, -8), cx.lineTo(-11, 8), cx.lineTo(-6, 3.5), cx.lineTo(7, 3.5);
+    cx.closePath(), cx.fillStyle = col, cx.strokeStyle = "#fff", cx.lineWidth = 1.8, cx.fill(), cx.stroke();
+    if (fam !== "d") cx.fillStyle = "#ffb020", cx.beginPath(), cx.moveTo(-11, -3), cx.lineTo(-19 - 3 * Math.random(), 0), cx.lineTo(-11, 3), cx.fill();
+  }
+  cx.restore();
+};
+
+root.Plan = { arc, missile, fond, routes, frontieres, quartiers, change, etiquettes, TXT };
 })(window);

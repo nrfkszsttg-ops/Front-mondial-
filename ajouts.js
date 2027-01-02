@@ -136,14 +136,37 @@ const BRANCHES = {
   mis: ["Missiles", [["Guidage amélioré", "Portée +10 %", { part: .1 }], ["Chaîne de missiles", "Production +8 %", { ind: .08 }], ["Missiles furtifs", "Aviation +10 %", { avi: .1 }], ["Frappe en profondeur", "Portée +25 %", { part: .25 }]]]
 };
 
-/* ---------- Sections d'une brigade ---------- */
-const sections = u => {
-  const W = M(), total = Math.round(u.p), nb = 4, par = Math.floor(total / nb);
+/* ---------- Composition d'une brigade ---------- */
+/* Dotation type d'une brigade à effectif complet : [désignation, nombre, rôle]. Chars et canons viennent du jeu. */
+const DOTATION = {
+  inf: [["VL", 140, "véhicules légers tout-terrain"], ["camion", 160, "camions de transport"], ["mortier", 24, "mortiers de 81 et 120 mm"], ["antichar", 36, "postes de missiles antichars"], ["sol-air", 12, "postes sol-air portables"]],
+  mec: [["blin", 130, "combat d’infanterie"], ["mortier", 24, "mortiers sur véhicule"], ["dca", 8, "véhicules sol-air"], ["genie", 10, "engins du génie"], ["depan", 14, "dépanneurs"], ["pc", 24, "véhicules de commandement"], ["camion", 180, "camions de ravitaillement"]],
+  char: [["blin", 55, "blindés d’accompagnement"], ["appui", 18, "canons automoteurs"], ["dca", 8, "véhicules sol-air"], ["genie", 12, "engins du génie"], ["depan", 16, "dépanneurs"], ["pc", 20, "véhicules de commandement"], ["camion", 220, "camions et citernes"]],
+  art: [["muni", 72, "porteurs de munitions"], ["radar", 4, "radars de contre-batterie"], ["pc", 18, "postes de tir et de commandement"], ["dca", 6, "véhicules sol-air"], ["camion", 120, "camions de ravitaillement"]],
+  ass: [["VL", 90, "véhicules légers"], ["helico", 24, "hélicoptères de manœuvre"], ["mortier", 18, "mortiers de 120 mm"], ["antichar", 30, "postes de missiles antichars"], ["camion", 60, "camions de transport"]],
+  gen: [["genie", 40, "engins de terrassement"], ["pont", 16, "engins de franchissement"], ["demin", 12, "engins de déminage"], ["camion", 110, "camions"]],
+  uas: [["drone", 180, "drones d’attaque"], ["obs", 40, "drones d’observation"], ["station", 24, "stations de pilotage"], ["guerre", 8, "véhicules de guerre électronique"], ["camion", 60, "camions"]]
+};
+const NOM = { VL: "Véhicules légers", camion: "Camions", mortier: "Mortiers", antichar: "Lance-missiles antichars", "sol-air": "Missiles sol-air", blin: "Véhicules blindés", dca: "Défense sol-air", genie: "Génie", depan: "Dépannage", pc: "Commandement", appui: "Artillerie", muni: "Munitions", radar: "Radars", helico: "Hélicoptères", pont: "Ponts", demin: "Déminage", drone: "Drones", obs: "Drones d’observation", station: "Stations", guerre: "Guerre électronique" };
+const compo = (u, ars = {}) => {
+  const r = Math.max(0, Math.min(1, u.p / (u.pm || 1))), req = u.eq0 ? Math.min(1, u.eq / u.eq0) : r, L = [];
+  const modele = k => (k === "blin" ? ars.blin : k === "appui" ? ars.art : k === "drone" ? ars.dr : "") || "";
+  if (u.mat) for (const [k, n] of Object.entries(u.mat)) L.push({ n: k, q: Math.round(n * req), d: "en dotation" });
+  else if (u.t === "art") L.push({ n: ars.art || "Canons", q: Math.round(u.eq ?? 72 * r), d: "pièces d’artillerie" });
+  else if (u.t === "char" || u.t === "mec" && u.eq >= 1) L.push({ n: ars.char || "Chars", q: Math.round(u.eq ?? 120 * r), d: "chars de combat" });
+  for (const [k, n, d] of DOTATION[u.t] || []) if (!(u.mat && (k === "blin" || k === "appui"))) L.push({ n: modele(k) || NOM[k], q: Math.round(n * r), d });
+  return L.filter(x => x.q > 0);
+};
+const sections = (u, ars) => {
+  const total = Math.round(u.p), nb = 4, par = Math.floor(total / nb), L = compo(u, ars), engins = L.reduce((s, x) => s + x.q, 0);
   const noms = u.t === "char" ? ["chars", "chars", "mécanisé", "appui"] : u.t === "art" ? ["canons", "canons", "lance-roquettes", "appui"] : u.t === "mec" ? ["mécanisé", "mécanisé", "chars", "appui"] : ["infanterie", "infanterie", "infanterie", "appui"];
-  return `<details style="margin:0 14px 8px;font-size:14px"><summary style="min-height:36px;line-height:36px">Bataillons et sections</summary>` + noms.map((t, i) => {
-    const h = i === nb - 1 ? total - par * (nb - 1) : par;
-    return `<div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid #ffffff22"><span>${i + 1}<sup>${i ? "e" : "er"}</sup> bataillon, ${t}</span><span>${h.toLocaleString("fr-FR")} h, ${Math.max(1, Math.round(h / 35))} sections</span></div>`;
-  }).join("") + `</details>`;
+  const ligne = (g, d) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #ffffff22"><span>${g}</span><span style="white-space:nowrap;font-weight:700">${d}</span></div>`;
+  return `<div style="margin:0 14px 8px;font-size:14px"><div style="display:flex;justify-content:space-between;font-weight:700;padding:4px 0;color:#f0c35a"><span>Composition</span><span>${engins.toLocaleString("fr-FR")} engins · ${total.toLocaleString("fr-FR")} h</span></div>` +
+    L.map(x => ligne(`${x.n}<small style="display:block;opacity:.65">${x.d}</small>`, x.q.toLocaleString("fr-FR"))).join("") +
+    `<details><summary style="min-height:36px;line-height:36px">Bataillons et sections</summary>` + noms.map((t, i) => {
+      const h = i === nb - 1 ? total - par * (nb - 1) : par;
+      return ligne(`${i + 1}<sup>${i ? "e" : "er"}</sup> bataillon, ${t}`, `${h.toLocaleString("fr-FR")} h, ${Math.max(1, Math.round(h / 35))} sections`);
+    }).join("") + `</details></div>`;
 };
 
 /* ---------- Répartir sur le front ---------- */
@@ -168,7 +191,7 @@ const repartir = G => {
   return `${k} brigades partent se répartir sur le front.`;
 };
 
-root.Ajouts = { etat, revenu, defense, vitesse, tick, emprunter, rembourser, provoquer, ajouterLigne, repartir, sections, IMPOTS, PROV, DEF, BRANCHES, tranche, coutLigne };
+root.Ajouts = { etat, revenu, defense, vitesse, tick, emprunter, rembourser, provoquer, ajouterLigne, repartir, sections, compo, IMPOTS, PROV, DEF, BRANCHES, tranche, coutLigne };
 
 /* ---------- Écran ---------- */
 if (typeof document === "undefined") return;
