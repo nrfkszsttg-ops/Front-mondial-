@@ -166,7 +166,10 @@ css.textContent = `
 #bas button,#zoom button,#cop button{border-radius:4px!important}
 #bas [data-a=tab1][aria-pressed=true]{background:#f0c35a!important;color:#101820!important}
 #zoom button{background:#101820ee!important;border:1px solid #2c3a48}
-#vue3{display:none!important}`;
+#vue3{display:none!important}
+#zoom:not(.tout)>[data-a=lasso],#zoom:not(.tout)>[data-a=grille],#absd{display:none!important}
+#cop .ecr_{display:none!important}
+#nav button span{font-size:12px}`;
 document.head.appendChild(css);
 
 /* Missile à plat : trajectoire en arc, partie parcourue en trait plein, silhouette 2D. */
